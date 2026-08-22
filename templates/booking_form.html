@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Book Service | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="booking-section">
+
+    <div class="container">
+
+        <div class="booking-header reveal">
+
+            <span class="section-label">
+                SMART SERVICE BOOKING
+            </span>
+
+            <h1>
+                Book Your
+                <span>Service.</span>
+            </h1>
+
+            <p>
+                Select your vehicle, service, center,
+                date and time to create your booking.
+            </p>
+
+        </div>
+
+
+        <div class="booking-layout">
+
+            <div class="booking-progress reveal">
+
+                <div class="booking-progress-step active">
+                    <span>01</span>
+                    <div>
+                        <strong>Vehicle</strong>
+                        <small>Select your car or bike</small>
+                    </div>
+                </div>
+
+                <div class="booking-progress-line"></div>
+
+                <div class="booking-progress-step active">
+                    <span>02</span>
+                    <div>
+                        <strong>Service</strong>
+                        <small>Choose required care</small>
+                    </div>
+                </div>
+
+                <div class="booking-progress-line"></div>
+
+                <div class="booking-progress-step active">
+                    <span>03</span>
+                    <div>
+                        <strong>Schedule</strong>
+                        <small>Choose center and time</small>
+                    </div>
+                </div>
+
+                <div class="booking-progress-line"></div>
+
+                <div class="booking-progress-step">
+                    <span>04</span>
+                    <div>
+                        <strong>Confirmation</strong>
+                        <small>Receive booking ID</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="booking-card reveal">
+
+                <div class="booking-card-header">
+
+                    <div>
+                        <span class="section-label">
+                            BOOKING DETAILS
+                        </span>
+
+                        <h2>
+                            Schedule Your Vehicle Care
+                        </h2>
+                    </div>
+
+                    <span class="booking-card-icon">
+                        🔧
+                    </span>
+
+                </div>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        {% for error in form.non_field_errors %}
+                            <div class="auth-error-box">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+
+                    <div class="booking-fields-grid">
+
+                        {% for field in form %}
+
+                        <div class="booking-field
+                            {% if field.name == 'notes' %}
+                                booking-field-full
+                            {% endif %}
+                        ">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                {% for error in field.errors %}
+                                    <span class="form-error">
+                                        {{ error }}
+                                    </span>
+                                {% endfor %}
+                            {% endif %}
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="booking-note">
+                        <span>ⓘ</span>
+
+                        <p>
+                            Your booking will initially be marked
+                            as Pending. ShrivAutoCare can later
+                            confirm and update its service status.
+                        </p>
+                    </div>
+
+
+                    <div class="booking-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-large"
+                        >
+                            Confirm Booking →
+                        </button>
+
+                        <a
+                            href="{% url 'services' %}"
+                            class="btn btn-secondary btn-large"
+                        >
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

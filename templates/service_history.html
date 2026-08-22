@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Service History | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="history-section">
+
+    <div class="container">
+
+        <div class="history-header reveal">
+
+            <div>
+
+                <span class="section-label">
+                    DIGITAL SERVICE RECORD
+                </span>
+
+                <h1>
+                    Your Service
+                    <span>History.</span>
+                </h1>
+
+                <p>
+                    A complete record of your completed
+                    ShrivAutoCare vehicle services.
+                </p>
+
+            </div>
+
+            <a
+                href="{% url 'services' %}"
+                class="btn btn-primary btn-large"
+            >
+                + Book New Service
+            </a>
+
+        </div>
+
+
+        {% if completed_bookings %}
+
+        <div class="history-list">
+
+            {% for booking in completed_bookings %}
+
+            <article class="history-card reveal">
+
+                <div class="history-vehicle">
+
+                    <div class="history-vehicle-icon">
+
+                        {% if booking.vehicle.vehicle_type == 'bike' %}
+                            🏍️
+                        {% else %}
+                            🚗
+                        {% endif %}
+
+                    </div>
+
+                    <div>
+
+                        <span class="history-booking-id">
+                            {{ booking.booking_id }}
+                        </span>
+
+                        <h2>
+                            {{ booking.vehicle.brand }}
+                            {{ booking.vehicle.model }}
+                        </h2>
+
+                        <small>
+                            {{ booking.vehicle.registration_number }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="history-service">
+
+                    <span>
+                        SERVICE
+                    </span>
+
+                    <strong>
+                        {{ booking.service.name }}
+                    </strong>
+
+                    <small>
+                        {{ booking.service_center.name }}
+                    </small>
+
+                </div>
+
+
+                <div class="history-date">
+
+                    <span>
+                        COMPLETED
+                    </span>
+
+                    <strong>
+                        {{ booking.booking_date|date:"d M Y" }}
+                    </strong>
+
+                    <small>
+
+                        {% if booking.mechanic %}
+
+                            Mechanic:
+                            {{ booking.mechanic.name }}
+
+                        {% else %}
+
+                            ShrivAutoCare Service
+
+                        {% endif %}
+
+                    </small>
+
+                </div>
+
+
+                <div class="history-actions">
+
+                    <span class="history-completed">
+                        ✓ Completed
+                    </span>
+
+                    <a
+                        href="{% url 'invoice_detail' booking.pk %}"
+                        class="btn btn-secondary"
+                    >
+                        View Invoice →
+                    </a>
+
+
+                    {% if booking.review %}
+
+                        <span class="review-submitted-badge">
+                            ★ Review Submitted
+                        </span>
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'review_create' booking.pk %}"
+                            class="btn btn-outline"
+                        >
+                            ★ Write Review
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="garage-empty reveal">
+
+            <div class="garage-empty-icon">
+                🧾
+            </div>
+
+            <span class="section-label">
+                SERVICE HISTORY
+            </span>
+
+            <h2>
+                No Completed Services Yet
+            </h2>
+
+            <p>
+                Completed vehicle services will
+                automatically appear here.
+            </p>
+
+            <a
+                href="{% url 'services' %}"
+                class="btn btn-primary btn-large"
+            >
+                Explore Services
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

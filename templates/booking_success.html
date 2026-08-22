@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Booking Confirmed | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="booking-success-section">
+
+    <div class="container">
+
+        <div class="booking-success-card reveal">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <span class="section-label">
+                BOOKING CREATED
+            </span>
+
+            <h1>
+                Your Service is
+                <span>Booked.</span>
+            </h1>
+
+            <p class="success-description">
+                Your ShrivAutoCare service request
+                has been created successfully.
+            </p>
+
+
+            <div class="booking-id-box">
+
+                <span>
+                    BOOKING ID
+                </span>
+
+                <strong>
+                    {{ booking.booking_id }}
+                </strong>
+
+                <small>
+                    Keep this ID for service tracking.
+                </small>
+
+            </div>
+
+
+            <div class="booking-summary-grid">
+
+                <div class="booking-summary-item">
+                    <span>VEHICLE</span>
+
+                    <strong>
+                        {{ booking.vehicle.brand }}
+                        {{ booking.vehicle.model }}
+                    </strong>
+
+                    <small>
+                        {{ booking.vehicle.registration_number }}
+                    </small>
+                </div>
+
+
+                <div class="booking-summary-item">
+                    <span>SERVICE</span>
+
+                    <strong>
+                        {{ booking.service.name }}
+                    </strong>
+
+                    <small>
+                        ₹{{ booking.estimated_amount|floatformat:0 }}
+                    </small>
+                </div>
+
+
+                <div class="booking-summary-item">
+                    <span>SERVICE CENTER</span>
+
+                    <strong>
+                        {{ booking.service_center.name }}
+                    </strong>
+
+                    <small>
+                        {{ booking.service_center.city }}
+                    </small>
+                </div>
+
+
+                <div class="booking-summary-item">
+                    <span>SCHEDULE</span>
+
+                    <strong>
+                        {{ booking.booking_date|date:"d M Y" }}
+                    </strong>
+
+                    <small>
+                        {{ booking.booking_time|time:"h:i A" }}
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="success-status">
+
+                <span class="success-status-dot"></span>
+
+                <div>
+                    <small>
+                        CURRENT STATUS
+                    </small>
+
+                    <strong>
+                        {{ booking.get_status_display }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="booking-success-actions">
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="btn btn-primary btn-large"
+                >
+                    Go to Dashboard
+                </a>
+
+                <a
+                    href="{% url 'services' %}"
+                    class="btn btn-secondary btn-large"
+                >
+                    Explore Services
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

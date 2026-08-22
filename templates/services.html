@@ -1,0 +1,512 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}
+Services | ShrivAutoCare
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ================================================
+     PAGE HEADER
+================================================ -->
+
+<section class="page-hero">
+
+    <div class="container">
+
+        <div class="page-hero-content reveal">
+
+            <span class="section-label">
+                SHRIVAUTOCARE SERVICES
+            </span>
+
+            <h1>
+                Professional Care for
+                <span>Every Vehicle.</span>
+            </h1>
+
+            <p>
+                Explore maintenance and repair services
+                designed for cars and bikes.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================
+     SEARCH + FILTERS
+================================================ -->
+
+<section class="services-browser">
+
+    <div class="container">
+
+
+        <form
+            method="GET"
+            action="{% url 'services' %}"
+            class="service-filter-panel"
+            id="serviceFilterForm"
+        >
+
+
+            <!-- Search -->
+            <div class="service-search">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    type="search"
+                    name="search"
+                    value="{{ search_query }}"
+                    placeholder="Search service, category..."
+                    aria-label="Search services"
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Search
+                </button>
+
+            </div>
+
+
+            <!-- Filters -->
+            <div class="service-filters">
+
+                <!-- Vehicle Filter -->
+                <div class="filter-group">
+
+                    <label>
+                        Vehicle
+                    </label>
+
+                    <div class="custom-select" data-name="vehicle_type">
+
+                        <button type="button" class="custom-select-trigger">
+                            <span class="custom-select-value">
+                                {% if selected_vehicle == 'car' %}
+                                    🚗 Car
+                                {% elif selected_vehicle == 'bike' %}
+                                    🏍️ Bike
+                                {% else %}
+                                    All Vehicles
+                                {% endif %}
+                            </span>
+
+                            <span class="custom-arrow">⌄</span>
+                        </button>
+
+                        <div class="custom-options">
+
+                            <button
+                                type="button"
+                                class="custom-option {% if not selected_vehicle %}selected{% endif %}"
+                                data-value=""
+                            >
+                                All Vehicles
+                            </button>
+
+                            <button
+                                type="button"
+                                class="custom-option {% if selected_vehicle == 'car' %}selected{% endif %}"
+                                data-value="car"
+                            >
+                                🚗 Car
+                            </button>
+
+                            <button
+                                type="button"
+                                class="custom-option {% if selected_vehicle == 'bike' %}selected{% endif %}"
+                                data-value="bike"
+                            >
+                                🏍️ Bike
+                            </button>
+
+                        </div>
+
+                        <input
+                            type="hidden"
+                            name="vehicle_type"
+                            value="{{ selected_vehicle }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+
+                    <label>
+                        Category
+                    </label>
+
+                    <div class="custom-select" data-name="category">
+
+                        <button type="button" class="custom-select-trigger">
+
+                            <span class="custom-select-value">
+
+                                {% if selected_category %}
+
+                                    {% for category in categories %}
+
+                                        {% if selected_category == category.id|stringformat:"s" %}
+                                            {{ category.name }}
+                                        {% endif %}
+
+                                    {% endfor %}
+
+                                {% else %}
+                                    All Categories
+                                {% endif %}
+
+                            </span>
+
+                            <span class="custom-arrow">⌄</span>
+
+                        </button>
+
+                        <div class="custom-options">
+
+                            <button
+                                type="button"
+                                class="custom-option {% if not selected_category %}selected{% endif %}"
+                                data-value=""
+                            >
+                                All Categories
+                            </button>
+
+                            {% for category in categories %}
+
+                                <button
+                                    type="button"
+                                    class="custom-option {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}"
+                                    data-value="{{ category.id }}"
+                                >
+                                    {{ category.name }}
+                                </button>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <input
+                            type="hidden"
+                            name="category"
+                            value="{{ selected_category }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Sort Filter -->
+                <div class="filter-group">
+
+                    <label>
+                        Sort By
+                    </label>
+
+                    <div class="custom-select" data-name="sort">
+
+                        <button type="button" class="custom-select-trigger">
+
+                            <span class="custom-select-value">
+
+                                {% if selected_sort == 'price_low' %}
+                                    ↑ Price: Low to High
+                                {% elif selected_sort == 'price_high' %}
+                                    ↓ Price: High to Low
+                                {% elif selected_sort == 'name' %}
+                                    A-Z Name
+                                {% else %}
+                                    ✦ Latest
+                                {% endif %}
+
+                            </span>
+
+                            <span class="custom-arrow">⌄</span>
+
+                        </button>
+
+                        <div class="custom-options">
+
+                            <button
+                                type="button"
+                                class="custom-option {% if selected_sort == 'latest' or not selected_sort %}selected{% endif %}"
+                                data-value="latest"
+                            >
+                                ✦ Latest
+                            </button>
+
+                            <button
+                                type="button"
+                                class="custom-option {% if selected_sort == 'price_low' %}selected{% endif %}"
+                                data-value="price_low"
+                            >
+                                ↑ Price: Low to High
+                            </button>
+
+                            <button
+                                type="button"
+                                class="custom-option {% if selected_sort == 'price_high' %}selected{% endif %}"
+                                data-value="price_high"
+                            >
+                                ↓ Price: High to Low
+                            </button>
+
+                            <button
+                                type="button"
+                                class="custom-option {% if selected_sort == 'name' %}selected{% endif %}"
+                                data-value="name"
+                            >
+                                A-Z Name
+                            </button>
+
+                        </div>
+
+                        <input
+                            type="hidden"
+                            name="sort"
+                            value="{{ selected_sort }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{% url 'services' %}"
+                    class="filter-reset"
+                >
+                    Reset Filters
+                </a>
+
+            </div>
+
+        </form>
+
+
+
+        <!-- RESULTS HEADER -->
+
+        <div class="results-header">
+
+            <div>
+
+                <span class="results-count">
+                    {{ services|length }}
+                </span>
+
+                <span>
+                    service{{ services|length|pluralize }} found
+                </span>
+
+            </div>
+
+
+            {% if search_query %}
+
+                <span class="search-result-label">
+
+                    Results for
+                    <strong>
+                        "{{ search_query }}"
+                    </strong>
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ================================================
+             SERVICES GRID
+        ================================================ -->
+
+        <div class="services-grid service-page-grid">
+
+
+            {% for service in services %}
+
+
+            <article class="service-card reveal">
+
+
+                <a
+                    href="{% url 'service_detail' service.pk %}"
+                    class="service-image"
+                >
+
+                    {% if service.image %}
+
+                        <img
+                            src="{{ service.image.url }}"
+                            alt="{{ service.name }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div class="service-image-placeholder">
+
+                            {% if service.vehicle_type == 'bike' %}
+
+                                🏍️
+
+                            {% elif service.vehicle_type == 'car' %}
+
+                                🚗
+
+                            {% else %}
+
+                                🔧
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <span class="service-type">
+
+                        {% if service.vehicle_type == 'both' %}
+
+                            CAR + BIKE
+
+                        {% else %}
+
+                            {{ service.get_vehicle_type_display|upper }}
+
+                        {% endif %}
+
+                    </span>
+
+                </a>
+
+
+                <div class="service-card-body">
+
+
+                    <span class="service-category">
+
+                        {{ service.category.name }}
+
+                    </span>
+
+
+                    <h3>
+
+                        <a href="{% url 'service_detail' service.pk %}">
+
+                            {{ service.name }}
+
+                        </a>
+
+                    </h3>
+
+
+                    <p>
+
+                        {{ service.description|truncatewords:20 }}
+
+                    </p>
+
+
+                    <div class="service-meta">
+
+                        <span>
+                            ◷ {{ service.duration }} min
+                        </span>
+
+                        <span>
+                            Starting Price
+                        </span>
+
+                    </div>
+
+
+                    <div class="service-card-footer">
+
+                        <strong>
+
+                            ₹{{ service.price|floatformat:0 }}
+
+                        </strong>
+
+
+                        <a
+                            href="{% url 'service_detail' service.pk %}"
+                            class="service-link"
+                        >
+
+                            View Details →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            {% empty %}
+
+
+                <div class="service-empty-state">
+
+                    <div class="empty-icon">
+                        🔎
+                    </div>
+
+                    <h2>
+                        No Services Found
+                    </h2>
+
+                    <p>
+                        Try changing your search term
+                        or selected filters.
+                    </p>
+
+                    <a
+                        href="{% url 'services' %}"
+                        class="btn btn-primary"
+                    >
+                        View All Services
+                    </a>
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

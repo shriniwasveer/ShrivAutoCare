@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-welcome reveal">
+
+            <div>
+
+                <span class="section-label">
+                    CUSTOMER GARAGE
+                </span>
+
+                <h1>
+                    Welcome,
+                    <span>
+                        {{ user.first_name|default:user.username }}
+                    </span>
+                </h1>
+
+                <p>
+                    Manage your vehicles, bookings and
+                    service activity from one place.
+                </p>
+
+            </div>
+
+
+            <a
+    href="{% url 'vehicle_add' %}"
+    class="btn btn-primary"
+>
+    + Add Vehicle
+</a>
+
+        </div>
+
+
+        <div class="dashboard-stats">
+
+            <div class="dashboard-stat reveal">
+
+                <span>
+                    MY VEHICLES
+                </span>
+
+                <strong>
+                    {{ vehicle_count }}
+                </strong>
+
+                <small>
+                    Cars & Bikes
+                </small>
+
+            </div>
+
+
+            <div class="dashboard-stat reveal">
+
+                <span>
+                    TOTAL BOOKINGS
+                </span>
+
+                <strong>
+                    {{ booking_count }}
+                </strong>
+
+                <small>
+                    Service Requests
+                </small>
+
+            </div>
+
+
+            <div class="dashboard-stat reveal">
+
+                <span>
+                    COMPLETED
+                </span>
+
+                <strong>
+                    {{ completed_count }}
+                </strong>
+
+                <small>
+                    Services Completed
+                </small>
+
+            </div>
+
+
+            <div class="dashboard-stat reveal">
+
+                <span>
+                    ACCOUNT
+                </span>
+
+                <strong class="dashboard-active">
+                    Active
+                </strong>
+
+                <small>
+                    ShrivAutoCare Member
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-content-grid">
+
+
+            <div class="dashboard-panel reveal">
+
+                <div class="dashboard-panel-header">
+
+                    <div>
+                        <span class="section-label">
+                            GARAGE
+                        </span>
+
+                        <h2>
+                            My Vehicles
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                {% if vehicles %}
+
+                    {% for vehicle in vehicles %}
+
+                    <div class="dashboard-vehicle">
+
+                        <span>
+                            {% if vehicle.vehicle_type == 'bike' %}
+                                🏍️
+                            {% else %}
+                                🚗
+                            {% endif %}
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                {{ vehicle.brand }}
+                                {{ vehicle.model }}
+                            </strong>
+
+                            <small>
+                                {{ vehicle.registration_number }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+
+                {% else %}
+
+                    <div class="dashboard-empty">
+
+                        <span>🚘</span>
+
+                        <h3>
+                            No Vehicles Yet
+                        </h3>
+
+                        <p>
+                            Add your first car or bike to start booking services.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <div class="dashboard-panel reveal">
+
+                <div class="dashboard-panel-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            ACTIVITY
+                        </span>
+
+                        <h2>
+                            Recent Bookings
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                {% if bookings %}
+
+                    {% for booking in bookings %}
+
+<a
+    href="{% url 'booking_detail' booking.pk %}"
+    class="booking-preview"
+>
+    <div>
+
+        <strong>
+            {{ booking.service.name }}
+        </strong>
+
+        <span>
+            {{ booking.booking_id }}
+        </span>
+
+    </div>
+
+    <span class="booking-status">
+        {{ booking.get_status_display }}
+    </span>
+
+</a>
+
+                            <span class="booking-status">
+
+                                {{ booking.get_status_display }}
+
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                {% else %}
+
+                    <div class="dashboard-empty">
+
+                        <span>🔧</span>
+
+                        <h3>
+                            No Bookings Yet
+                        </h3>
+
+                        <p>
+                            Your upcoming and recent service bookings will appear here.
+                        </p>
+
+                        <a
+                            href="{% url 'services' %}"
+                            class="btn btn-secondary"
+                        >
+                            Explore Services
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Write Review | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="review-section">
+
+    <div class="container">
+
+        <div class="review-layout">
+
+            <div class="review-copy reveal">
+
+                <span class="section-label">
+                    SHARE YOUR EXPERIENCE
+                </span>
+
+                <h1>
+                    Rate Your
+                    <span>Service.</span>
+                </h1>
+
+                <p>
+                    Your feedback helps ShrivAutoCare
+                    improve service quality and customer experience.
+                </p>
+
+
+                <div class="review-booking-summary">
+
+                    <span>
+                        SERVICE
+                    </span>
+
+                    <strong>
+                        {{ booking.service.name }}
+                    </strong>
+
+                    <small>
+                        {{ booking.vehicle.brand }}
+                        {{ booking.vehicle.model }}
+                        ·
+                        {{ booking.vehicle.registration_number }}
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="review-card reveal">
+
+                <div class="review-card-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            CUSTOMER REVIEW
+                        </span>
+
+                        <h2>
+                            How was your experience?
+                        </h2>
+
+                    </div>
+
+                    <span class="review-icon">
+                        ★
+                    </span>
+
+                </div>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <div class="review-field">
+
+                        <label>
+                            Rating
+                        </label>
+
+                        {{ form.rating }}
+
+                        {% for error in form.rating.errors %}
+                            <span class="form-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="review-field">
+
+                        <label>
+                            Your Review
+                        </label>
+
+                        {{ form.comment }}
+
+                        {% for error in form.comment.errors %}
+                            <span class="form-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="review-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-large"
+                        >
+                            Submit Review →
+                        </button>
+
+                        <a
+                            href="{% url 'service_history' %}"
+                            class="btn btn-secondary btn-large"
+                        >
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

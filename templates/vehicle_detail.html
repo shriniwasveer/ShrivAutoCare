@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ vehicle.brand }} {{ vehicle.model }} | ShrivAutoCare
+{% endblock %}
+
+
+{% block content %}
+
+<section class="vehicle-detail-section">
+
+    <div class="container">
+
+
+        <div class="breadcrumb reveal">
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <span>›</span>
+
+            <a href="{% url 'vehicle_list' %}">
+                My Vehicles
+            </a>
+
+            <span>›</span>
+
+            <strong>
+                {{ vehicle.brand }}
+                {{ vehicle.model }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="vehicle-profile reveal">
+
+
+            <div class="vehicle-profile-visual">
+
+                <div class="vehicle-profile-ring"></div>
+
+                <span>
+
+                    {% if vehicle.vehicle_type == 'bike' %}
+                        🏍️
+                    {% else %}
+                        🚗
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+
+
+            <div class="vehicle-profile-content">
+
+
+                <span class="section-label">
+                    {{ vehicle.get_vehicle_type_display|upper }}
+                </span>
+
+
+                {% if vehicle.nickname %}
+
+                <span class="vehicle-detail-nickname">
+                    {{ vehicle.nickname }}
+                </span>
+
+                {% endif %}
+
+
+                <h1>
+                    {{ vehicle.brand }}
+                    <span>{{ vehicle.model }}</span>
+                </h1>
+
+
+                <div class="vehicle-registration">
+                    {{ vehicle.registration_number }}
+                </div>
+
+
+                <div class="vehicle-detail-stats">
+
+
+                    <div>
+
+                        <span>
+                            YEAR
+                        </span>
+
+                        <strong>
+                            {{ vehicle.manufacturing_year }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            FUEL
+                        </span>
+
+                        <strong>
+                            {{ vehicle.get_fuel_type_display }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            ODOMETER
+                        </span>
+
+                        <strong>
+                            {{ vehicle.current_km }} KM
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="vehicle-detail-actions">
+
+
+                    <a
+                        href="{% url 'services' %}?vehicle_type={{ vehicle.vehicle_type }}"
+                        class="btn btn-primary"
+                    >
+                        Book Service
+                    </a>
+
+
+                    <a
+                        href="{% url 'vehicle_edit' vehicle.pk %}"
+                        class="btn btn-secondary"
+                    >
+                        Edit Vehicle
+                    </a>
+
+
+                    <a
+                        href="{% url 'vehicle_delete' vehicle.pk %}"
+                        class="vehicle-delete-link"
+                    >
+                        Delete
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Service History Preview -->
+
+        <div class="vehicle-history reveal">
+
+            <div class="dashboard-panel-header">
+
+                <div>
+
+                    <span class="section-label">
+                        SERVICE ACTIVITY
+                    </span>
+
+                    <h2>
+                        Recent Service History
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            {% if bookings %}
+
+
+                {% for booking in bookings %}
+
+                <div class="vehicle-history-row">
+
+
+                    <div>
+
+                        <strong>
+                            {{ booking.service.name }}
+                        </strong>
+
+                        <span>
+                            {{ booking.booking_date|date:"d M Y" }}
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            {{ booking.service_center.name }}
+                        </span>
+
+                    </div>
+
+
+                    <span class="booking-status">
+
+                        {{ booking.get_status_display }}
+
+                    </span>
+
+
+                </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+            <div class="dashboard-empty">
+
+                <span>🔧</span>
+
+                <h3>
+                    No Service History
+                </h3>
+
+                <p>
+                    Service history for this vehicle
+                    will appear here.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

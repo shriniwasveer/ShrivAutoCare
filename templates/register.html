@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Create Account | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="auth-layout">
+
+            <div class="auth-copy reveal">
+
+                <span class="section-label">
+                    JOIN SHRIVAUTOCARE
+                </span>
+
+                <h1>
+                    Your Vehicle Care
+                    <span>Starts Here.</span>
+                </h1>
+
+                <p>
+                    Create your account to manage vehicles,
+                    book services and track maintenance.
+                </p>
+
+            </div>
+
+
+            <div class="auth-card reveal">
+
+                <div class="auth-card-header">
+
+                    <span class="auth-icon">
+                        S
+                    </span>
+
+                    <div>
+                        <h2>Create Account</h2>
+
+                        <p>
+                            Become a ShrivAutoCare customer.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    {% for field in form %}
+
+                    <div class="auth-field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+
+                        {% if field.errors %}
+
+                            {% for error in field.errors %}
+
+                                <span class="form-error">
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary auth-submit"
+                    >
+                        Create My Account →
+                    </button>
+
+                </form>
+
+
+                <div class="auth-footer">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

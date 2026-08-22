@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Offers | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="offers-page-section">
+
+    <div class="container">
+
+        <div class="offers-page-header reveal">
+
+            <span class="section-label">
+                SHRIVAUTOCARE OFFERS
+            </span>
+
+            <h1>
+                Save More on
+                <span>Vehicle Care.</span>
+            </h1>
+
+            <p>
+                Explore active service offers
+                and promotional coupon codes.
+            </p>
+
+        </div>
+
+
+        {% if offers %}
+
+        <div class="offers-page-grid">
+
+            {% for offer in offers %}
+
+            <article class="premium-offer-card reveal">
+
+                <div class="offer-top">
+
+                    <span class="offer-badge">
+                        LIMITED OFFER
+                    </span>
+
+                    <div class="offer-percent">
+                        {{ offer.discount }}%
+                        <span>OFF</span>
+                    </div>
+
+                </div>
+
+
+                <h2>
+                    {{ offer.title }}
+                </h2>
+
+                <p>
+                    {{ offer.description }}
+                </p>
+
+
+                <div class="offer-validity">
+
+                    <span>
+                        Valid Until
+                    </span>
+
+                    <strong>
+                        {{ offer.valid_until|date:"d M Y" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="offer-coupon-box">
+
+                    <div>
+
+                        <span>
+                            COUPON CODE
+                        </span>
+
+                        <strong class="coupon-code">
+                            {{ offer.coupon_code }}
+                        </strong>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="copy-coupon-btn"
+                        data-coupon="{{ offer.coupon_code }}"
+                    >
+                        Copy
+                    </button>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="garage-empty reveal">
+
+            <div class="garage-empty-icon">
+                🎁
+            </div>
+
+            <span class="section-label">
+                OFFERS
+            </span>
+
+            <h2>
+                No Active Offers
+            </h2>
+
+            <p>
+                New ShrivAutoCare offers
+                will appear here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

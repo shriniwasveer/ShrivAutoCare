@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Vehicles | ShrivAutoCare
+{% endblock %}
+
+
+{% block content %}
+
+<section class="garage-section">
+
+    <div class="container">
+
+
+        <div class="garage-header reveal">
+
+            <div>
+
+                <span class="section-label">
+                    MY GARAGE
+                </span>
+
+                <h1>
+                    Your Vehicles.
+                    <span>One Smart Garage.</span>
+                </h1>
+
+                <p>
+                    Manage your cars and bikes
+                    registered with ShrivAutoCare.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'vehicle_add' %}"
+                class="btn btn-primary btn-large"
+            >
+                + Add Vehicle
+            </a>
+
+        </div>
+
+
+        {% if vehicles %}
+
+        <div class="garage-grid">
+
+            {% for vehicle in vehicles %}
+
+            <article class="garage-card reveal">
+
+
+                <div class="garage-card-top">
+
+                    <div class="garage-vehicle-icon">
+
+                        {% if vehicle.vehicle_type == 'bike' %}
+                            🏍️
+                        {% else %}
+                            🚗
+                        {% endif %}
+
+                    </div>
+
+
+                    <span class="garage-type">
+
+                        {{ vehicle.get_vehicle_type_display }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="garage-card-body">
+
+
+                    {% if vehicle.nickname %}
+
+                    <span class="garage-nickname">
+                        {{ vehicle.nickname }}
+                    </span>
+
+                    {% endif %}
+
+
+                    <h2>
+                        {{ vehicle.brand }}
+                        {{ vehicle.model }}
+                    </h2>
+
+
+                    <span class="registration-number">
+                        {{ vehicle.registration_number }}
+                    </span>
+
+
+                    <div class="garage-info-grid">
+
+
+                        <div>
+
+                            <span>
+                                YEAR
+                            </span>
+
+                            <strong>
+                                {{ vehicle.manufacturing_year }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                FUEL
+                            </span>
+
+                            <strong>
+                                {{ vehicle.get_fuel_type_display }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                ODOMETER
+                            </span>
+
+                            <strong>
+                                {{ vehicle.current_km }} KM
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'vehicle_detail' vehicle.pk %}"
+                        class="garage-view-link"
+                    >
+                        View Vehicle →
+                    </a>
+
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="garage-empty reveal">
+
+            <div class="garage-empty-icon">
+                🚘
+            </div>
+
+            <span class="section-label">
+                EMPTY GARAGE
+            </span>
+
+            <h2>
+                Add Your First Vehicle
+            </h2>
+
+            <p>
+                Add your car or bike to start
+                booking ShrivAutoCare services.
+            </p>
+
+            <a
+                href="{% url 'vehicle_add' %}"
+                class="btn btn-primary btn-large"
+            >
+                + Add My Vehicle
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

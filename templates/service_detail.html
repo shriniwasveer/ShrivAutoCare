@@ -1,0 +1,477 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}
+{{ service.name }} | ShrivAutoCare
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ================================================
+     SERVICE DETAIL
+================================================ -->
+
+<section class="service-detail-section">
+
+    <div class="container">
+
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb reveal">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <span>›</span>
+
+            <a href="{% url 'services' %}">
+                Services
+            </a>
+
+            <span>›</span>
+
+            <strong>
+                {{ service.name }}
+            </strong>
+
+        </div>
+
+
+
+        <div class="service-detail-grid">
+
+
+            <!-- IMAGE -->
+
+            <div class="service-detail-image reveal">
+
+
+                {% if service.image %}
+
+                    <img
+                        src="{{ service.image.url }}"
+                        alt="{{ service.name }}"
+                    >
+
+                {% else %}
+
+                    <div class="detail-image-placeholder">
+
+                        {% if service.vehicle_type == 'bike' %}
+
+                            🏍️
+
+                        {% elif service.vehicle_type == 'car' %}
+
+                            🚗
+
+                        {% else %}
+
+                            🔧
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <span class="detail-image-label">
+
+                    {{ service.get_vehicle_type_display }}
+
+                </span>
+
+            </div>
+
+
+
+            <!-- INFORMATION -->
+
+            <div class="service-detail-content reveal">
+
+
+                <span class="section-label">
+
+                    {{ service.category.name }}
+
+                </span>
+
+
+                <h1>
+
+                    {{ service.name }}
+
+                </h1>
+
+
+                <p class="service-detail-description">
+
+                    {{ service.description }}
+
+                </p>
+
+
+
+                <!-- INFORMATION CARDS -->
+
+                <div class="service-facts">
+
+
+                    <div class="service-fact">
+
+                        <span>
+                            STARTING PRICE
+                        </span>
+
+                        <strong>
+                            ₹{{ service.price|floatformat:0 }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="service-fact">
+
+                        <span>
+                            ESTIMATED TIME
+                        </span>
+
+                        <strong>
+                            {{ service.duration }} Minutes
+                        </strong>
+
+                    </div>
+
+
+                    <div class="service-fact">
+
+                        <span>
+                            VEHICLE TYPE
+                        </span>
+
+                        <strong>
+                            {{ service.get_vehicle_type_display }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="service-fact">
+
+                        <span>
+                            CATEGORY
+                        </span>
+
+                        <strong>
+                            {{ service.category.name }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- WHAT YOU GET -->
+
+                <div class="service-includes">
+
+                    <h3>
+                        Service Highlights
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            ✓ Professional vehicle inspection
+                        </li>
+
+                        <li>
+                            ✓ Transparent service pricing
+                        </li>
+
+                        <li>
+                            ✓ Service status tracking
+                        </li>
+
+                        <li>
+                            ✓ Digital service history
+                        </li>
+
+                        <li>
+                            ✓ Quality check after service
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- CTA -->
+
+                <div
+                    class="service-detail-actions"
+                    id="book-service"
+                >
+
+                    <a
+                        href="{% url 'booking_create' %}?service={{ service.pk }}"
+                        class="btn btn-primary"
+                    >
+                        Book This Service →
+                    </a>
+
+
+                    <a
+                        href="{% url 'services' %}"
+                        class="btn btn-secondary btn-large"
+                    >
+
+                        View Other Services
+
+                    </a>
+
+                </div>
+
+
+                <p class="booking-note">
+
+                    Online booking will connect to your
+                    vehicle and account in the Booking phase.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================
+     SERVICE PROCESS
+================================================ -->
+
+<section class="service-detail-process">
+
+    <div class="container">
+
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                WHAT TO EXPECT
+            </span>
+
+            <h2>
+                Simple. Transparent.
+                <span>Organized.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="detail-process-grid">
+
+
+            <div class="detail-process-item reveal">
+
+                <span>01</span>
+
+                <h3>
+                    Book
+                </h3>
+
+                <p>
+                    Select your vehicle, service center,
+                    date and preferred time.
+                </p>
+
+            </div>
+
+
+            <div class="detail-process-item reveal">
+
+                <span>02</span>
+
+                <h3>
+                    Inspect
+                </h3>
+
+                <p>
+                    Vehicle details and required service
+                    are checked at the service center.
+                </p>
+
+            </div>
+
+
+            <div class="detail-process-item reveal">
+
+                <span>03</span>
+
+                <h3>
+                    Service
+                </h3>
+
+                <p>
+                    Required maintenance work is carried
+                    out and service status is updated.
+                </p>
+
+            </div>
+
+
+            <div class="detail-process-item reveal">
+
+                <span>04</span>
+
+                <h3>
+                    Complete
+                </h3>
+
+                <p>
+                    Final quality check and digital
+                    service record are generated.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================
+     RELATED SERVICES
+================================================ -->
+
+{% if related_services %}
+
+<section class="section related-services">
+
+    <div class="container">
+
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                YOU MAY ALSO NEED
+            </span>
+
+            <h2>
+                Related
+                <span>Services.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            {% for related in related_services %}
+
+
+            <article class="service-card reveal">
+
+
+                <div class="service-image">
+
+
+                    {% if related.image %}
+
+                        <img
+                            src="{{ related.image.url }}"
+                            alt="{{ related.name }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div class="service-image-placeholder">
+
+                            {% if related.vehicle_type == 'bike' %}
+                                🏍️
+                            {% elif related.vehicle_type == 'car' %}
+                                🚗
+                            {% else %}
+                                🔧
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="service-card-body">
+
+                    <span class="service-category">
+
+                        {{ related.category.name }}
+
+                    </span>
+
+                    <h3>
+
+                        {{ related.name }}
+
+                    </h3>
+
+                    <p>
+
+                        {{ related.description|truncatewords:16 }}
+
+                    </p>
+
+
+                    <div class="service-card-footer">
+
+                        <strong>
+
+                            ₹{{ related.price|floatformat:0 }}
+
+                        </strong>
+
+                        <a
+                            href="{% url 'service_detail' related.pk %}"
+                            class="service-link"
+                        >
+                            View →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

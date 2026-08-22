@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ page_title }} | ShrivAutoCare
+{% endblock %}
+
+
+{% block content %}
+
+<section class="vehicle-form-section">
+
+    <div class="container">
+
+
+        <div class="vehicle-form-layout">
+
+
+            <div class="vehicle-form-copy reveal">
+
+                <span class="section-label">
+                    DIGITAL GARAGE
+                </span>
+
+                <h1>
+
+                    {% if vehicle %}
+
+                        Update Your
+                        <span>Vehicle.</span>
+
+                    {% else %}
+
+                        Add Your
+                        <span>Vehicle.</span>
+
+                    {% endif %}
+
+                </h1>
+
+
+                <p>
+                    Store your vehicle information so
+                    service booking becomes faster and
+                    easier.
+                </p>
+
+
+                <div class="vehicle-form-benefits">
+
+                    <div>
+                        ✓ Faster service booking
+                    </div>
+
+                    <div>
+                        ✓ Digital service history
+                    </div>
+
+                    <div>
+                        ✓ Maintenance tracking
+                    </div>
+
+                    <div>
+                        ✓ Vehicle-specific services
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="vehicle-form-card reveal">
+
+
+                <div class="vehicle-form-card-header">
+
+                    <span>
+                        🚘
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            {{ page_title }}
+                        </h2>
+
+                        <p>
+                            Enter accurate vehicle information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <div class="vehicle-fields-grid">
+
+                        {% for field in form %}
+
+                        <div class="vehicle-field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+
+                            {{ field }}
+
+
+                            {% if field.help_text %}
+
+                                <small>
+                                    {{ field.help_text }}
+                                </small>
+
+                            {% endif %}
+
+
+                            {% for error in field.errors %}
+
+                                <span class="form-error">
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="vehicle-form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-large"
+                        >
+                            {{ button_text }} →
+                        </button>
+
+
+                        <a
+                            href="{% url 'vehicle_list' %}"
+                            class="btn btn-secondary btn-large"
+                        >
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

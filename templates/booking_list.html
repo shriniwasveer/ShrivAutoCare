@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Bookings | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="booking-list-section">
+
+    <div class="container">
+
+        <div class="booking-list-header reveal">
+
+            <div>
+                <span class="section-label">
+                    MY BOOKINGS
+                </span>
+
+                <h1>
+                    Track Every
+                    <span>Service.</span>
+                </h1>
+
+                <p>
+                    View your current and previous
+                    ShrivAutoCare service bookings.
+                </p>
+            </div>
+
+            <a
+                href="{% url 'services' %}"
+                class="btn btn-primary btn-large"
+            >
+                + Book New Service
+            </a>
+
+        </div>
+
+
+        {% if bookings %}
+
+        <div class="booking-list-grid">
+
+            {% for booking in bookings %}
+
+            <article class="booking-list-card reveal">
+
+                <div class="booking-list-top">
+
+                    <div>
+                        <span class="booking-list-id">
+                            {{ booking.booking_id }}
+                        </span>
+
+                        <h2>
+                            {{ booking.service.name }}
+                        </h2>
+                    </div>
+
+                    <span class="booking-list-status
+                        status-{{ booking.status }}">
+                        {{ booking.get_status_display }}
+                    </span>
+
+                </div>
+
+
+                <div class="booking-list-vehicle">
+
+                    <span class="booking-vehicle-icon">
+
+                        {% if booking.vehicle.vehicle_type == 'bike' %}
+                            🏍️
+                        {% else %}
+                            🚗
+                        {% endif %}
+
+                    </span>
+
+                    <div>
+                        <strong>
+                            {{ booking.vehicle.brand }}
+                            {{ booking.vehicle.model }}
+                        </strong>
+
+                        <small>
+                            {{ booking.vehicle.registration_number }}
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-list-info">
+
+                    <div>
+                        <span>DATE</span>
+                        <strong>
+                            {{ booking.booking_date|date:"d M Y" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>TIME</span>
+                        <strong>
+                            {{ booking.booking_time|time:"h:i A" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>AMOUNT</span>
+                        <strong>
+                            ₹{{ booking.estimated_amount|floatformat:0 }}
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-list-center">
+
+                    <span>
+                        SERVICE CENTER
+                    </span>
+
+                    <strong>
+                        {{ booking.service_center.name }}
+                    </strong>
+
+                    <small>
+                        {{ booking.service_center.city }}
+                    </small>
+
+                </div>
+
+
+                <a
+                    href="{% url 'booking_detail' booking.pk %}"
+                    class="btn btn-secondary booking-track-btn"
+                >
+                    Track Booking →
+                </a>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="garage-empty reveal">
+
+            <div class="garage-empty-icon">
+                📋
+            </div>
+
+            <span class="section-label">
+                NO BOOKINGS
+            </span>
+
+            <h2>
+                No Service Bookings Yet
+            </h2>
+
+            <p>
+                Choose a service and create
+                your first ShrivAutoCare booking.
+            </p>
+
+            <a
+                href="{% url 'services' %}"
+                class="btn btn-primary btn-large"
+            >
+                Explore Services
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,969 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Management Dashboard | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="management-section">
+
+    <div class="container">
+
+
+        <!-- ==============================
+             HEADER
+        =============================== -->
+
+        <div class="management-header reveal">
+
+            <div>
+
+                <span class="section-label">
+                    SHRIVAUTOCARE CONTROL CENTER
+                </span>
+
+                <h1>
+                    Management
+                    <span>Dashboard.</span>
+                </h1>
+
+                <p>
+                    Monitor customers, bookings, service progress,
+                    revenue and customer experience from one place.
+                </p>
+
+            </div>
+
+
+            <div class="management-header-actions">
+
+                <a
+                    href="/admin/"
+                    class="btn btn-secondary"
+                >
+                    Django Admin
+                </a>
+
+                <a
+                    href="{% url 'services' %}"
+                    class="btn btn-primary"
+                >
+                    View Services →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==============================
+             MAIN STATISTICS
+        =============================== -->
+
+        <div class="management-stats">
+
+
+            <article class="management-stat-card reveal">
+
+                <div class="management-stat-top">
+
+                    <span>
+                        CUSTOMERS
+                    </span>
+
+                    <div class="management-stat-icon">
+                        👥
+                    </div>
+
+                </div>
+
+                <strong>
+                    {{ total_customers }}
+                </strong>
+
+                <small>
+                    Registered customers
+                </small>
+
+            </article>
+
+
+
+            <article class="management-stat-card reveal">
+
+                <div class="management-stat-top">
+
+                    <span>
+                        VEHICLES
+                    </span>
+
+                    <div class="management-stat-icon">
+                        🚗
+                    </div>
+
+                </div>
+
+                <strong>
+                    {{ total_vehicles }}
+                </strong>
+
+                <small>
+                    Cars & bikes registered
+                </small>
+
+            </article>
+
+
+
+            <article class="management-stat-card reveal">
+
+                <div class="management-stat-top">
+
+                    <span>
+                        BOOKINGS
+                    </span>
+
+                    <div class="management-stat-icon">
+                        📋
+                    </div>
+
+                </div>
+
+                <strong>
+                    {{ total_bookings }}
+                </strong>
+
+                <small>
+                    Total service bookings
+                </small>
+
+            </article>
+
+
+
+            <article class="management-stat-card management-stat-highlight reveal">
+
+                <div class="management-stat-top">
+
+                    <span>
+                        REVENUE
+                    </span>
+
+                    <div class="management-stat-icon">
+                        ₹
+                    </div>
+
+                </div>
+
+                <strong>
+                    ₹{{ total_revenue|floatformat:0 }}
+                </strong>
+
+                <small>
+                    Generated invoices
+                </small>
+
+            </article>
+
+        </div>
+
+
+
+        <!-- ==============================
+             SERVICE OPERATIONS
+        =============================== -->
+
+        <div class="management-grid-main">
+
+
+            <!-- SERVICE PIPELINE -->
+
+            <div class="management-panel reveal">
+
+                <div class="management-panel-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            SERVICE OPERATIONS
+                        </span>
+
+                        <h2>
+                            Live Service Pipeline
+                        </h2>
+
+                    </div>
+
+                    <span class="management-live">
+                        ● LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="management-pipeline">
+
+
+                    <div class="pipeline-item">
+
+                        <div class="pipeline-label">
+
+                            <span>
+                                Pending
+                            </span>
+
+                            <strong>
+                                {{ status_counts.pending|default:"0" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="pipeline-track">
+                            <div class="pipeline-fill pipeline-pending"></div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pipeline-item">
+
+                        <div class="pipeline-label">
+
+                            <span>
+                                Confirmed
+                            </span>
+
+                            <strong>
+                                {{ status_counts.confirmed|default:"0" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="pipeline-track">
+                            <div class="pipeline-fill pipeline-confirmed"></div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pipeline-item">
+
+                        <div class="pipeline-label">
+
+                            <span>
+                                Inspection
+                            </span>
+
+                            <strong>
+                                {{ status_counts.inspection|default:"0" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="pipeline-track">
+                            <div class="pipeline-fill pipeline-inspection"></div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pipeline-item">
+
+                        <div class="pipeline-label">
+
+                            <span>
+                                In Service
+                            </span>
+
+                            <strong>
+                                {{ status_counts.service|default:"0" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="pipeline-track">
+                            <div class="pipeline-fill pipeline-service"></div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pipeline-item">
+
+                        <div class="pipeline-label">
+
+                            <span>
+                                Quality Check
+                            </span>
+
+                            <strong>
+                                {{ status_counts.quality|default:"0" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="pipeline-track">
+                            <div class="pipeline-fill pipeline-quality"></div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pipeline-item">
+
+                        <div class="pipeline-label">
+
+                            <span>
+                                Ready
+                            </span>
+
+                            <strong>
+                                {{ status_counts.ready|default:"0" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="pipeline-track">
+                            <div class="pipeline-fill pipeline-ready"></div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="pipeline-item">
+
+                        <div class="pipeline-label">
+
+                            <span>
+                                Completed
+                            </span>
+
+                            <strong>
+                                {{ status_counts.completed|default:"0" }}
+                            </strong>
+
+                        </div>
+
+                        <div class="pipeline-track">
+                            <div class="pipeline-fill pipeline-completed"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- OPERATIONS SUMMARY -->
+
+            <div class="management-panel reveal">
+
+                <div class="management-panel-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            WORKSHOP STATUS
+                        </span>
+
+                        <h2>
+                            Operations Summary
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="operations-summary">
+
+
+                    <div class="operation-summary-card">
+
+                        <span>
+                            ACTIVE JOBS
+                        </span>
+
+                        <strong>
+                            {{ active_jobs }}
+                        </strong>
+
+                        <small>
+                            Currently being processed
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="operation-summary-card">
+
+                        <span>
+                            PENDING
+                        </span>
+
+                        <strong>
+                            {{ pending_bookings }}
+                        </strong>
+
+                        <small>
+                            Awaiting confirmation
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="operation-summary-card">
+
+                        <span>
+                            COMPLETED
+                        </span>
+
+                        <strong>
+                            {{ completed_services }}
+                        </strong>
+
+                        <small>
+                            Services successfully finished
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="management-health">
+
+                    <div class="management-health-top">
+
+                        <span>
+                            SYSTEM STATUS
+                        </span>
+
+                        <strong>
+                            Operational
+                        </strong>
+
+                    </div>
+
+                    <div class="management-health-line">
+
+                        <div></div>
+
+                    </div>
+
+                    <small>
+                        ShrivAutoCare service platform is running normally.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==============================
+             RECENT BOOKINGS
+        =============================== -->
+
+        <div class="management-panel management-bookings-panel reveal">
+
+            <div class="management-panel-header">
+
+                <div>
+
+                    <span class="section-label">
+                        RECENT ACTIVITY
+                    </span>
+
+                    <h2>
+                        Latest Service Bookings
+                    </h2>
+
+                </div>
+
+                <a
+                    href="/admin/serviceapp/booking/"
+                    class="management-panel-link"
+                >
+                    Manage All →
+                </a>
+
+            </div>
+
+
+            {% if recent_bookings %}
+
+            <div class="management-table-wrapper">
+
+                <table class="management-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                BOOKING ID
+                            </th>
+
+                            <th>
+                                CUSTOMER
+                            </th>
+
+                            <th>
+                                VEHICLE
+                            </th>
+
+                            <th>
+                                SERVICE
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for booking in recent_bookings %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong class="management-booking-id">
+                                    {{ booking.booking_id }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                {% if booking.user.get_full_name %}
+
+                                    {{ booking.user.get_full_name }}
+
+                                {% else %}
+
+                                    {{ booking.user.username }}
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    {{ booking.vehicle.brand }}
+                                    {{ booking.vehicle.model }}
+                                </strong>
+
+                                <small>
+                                    {{ booking.vehicle.registration_number }}
+                                </small>
+
+                            </td>
+
+
+                            <td>
+                                {{ booking.service.name }}
+                            </td>
+
+
+                            <td>
+
+                                <span class="management-status status-{{ booking.status }}">
+                                    {{ booking.get_status_display }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    ₹{{ booking.estimated_amount|floatformat:0 }}
+                                </strong>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="management-empty">
+                No bookings available.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ==============================
+             REVIEWS + OFFERS
+        =============================== -->
+
+        <div class="management-bottom-grid">
+
+
+            <!-- RECENT REVIEWS -->
+
+            <div class="management-panel reveal">
+
+                <div class="management-panel-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            CUSTOMER EXPERIENCE
+                        </span>
+
+                        <h2>
+                            Recent Reviews
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                {% if recent_reviews %}
+
+                <div class="management-review-list">
+
+                    {% for review in recent_reviews %}
+
+                    <div class="management-review">
+
+                        <div class="management-review-top">
+
+                            <div>
+
+                                <strong>
+
+                                    {% if review.user.get_full_name %}
+
+                                        {{ review.user.get_full_name }}
+
+                                    {% else %}
+
+                                        {{ review.user.username }}
+
+                                    {% endif %}
+
+                                </strong>
+
+                                <span>
+                                    {{ review.booking.service.name }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="management-stars">
+
+                                ★ {{ review.rating }}/5
+
+                            </div>
+
+                        </div>
+
+
+                        <p>
+                            {{ review.comment|truncatechars:110 }}
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <div class="management-empty">
+                    No reviews submitted yet.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- ACTIVE OFFERS -->
+
+            <div class="management-panel reveal">
+
+                <div class="management-panel-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            PROMOTIONS
+                        </span>
+
+                        <h2>
+                            Active Offers
+                        </h2>
+
+                    </div>
+
+                    <a
+                        href="{% url 'offers' %}"
+                        class="management-panel-link"
+                    >
+                        View Page →
+                    </a>
+
+                </div>
+
+
+                {% if active_offers %}
+
+                <div class="management-offer-list">
+
+                    {% for offer in active_offers %}
+
+                    <div class="management-offer-item">
+
+                        <div>
+
+                            <span>
+                                {{ offer.discount }}% OFF
+                            </span>
+
+                            <strong>
+                                {{ offer.title }}
+                            </strong>
+
+                            <small>
+                                {{ offer.coupon_code }}
+                            </small>
+
+                        </div>
+
+                        <div class="management-offer-date">
+
+                            <span>
+                                VALID UNTIL
+                            </span>
+
+                            <strong>
+                                {{ offer.valid_until|date:"d M" }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <div class="management-empty">
+                    No active offers.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==============================
+             SERVICE CENTERS
+        =============================== -->
+
+        <div class="management-panel reveal">
+
+            <div class="management-panel-header">
+
+                <div>
+
+                    <span class="section-label">
+                        WORKSHOP NETWORK
+                    </span>
+
+                    <h2>
+                        Service Centers
+                    </h2>
+
+                </div>
+
+                <a
+                    href="/admin/serviceapp/servicecenter/"
+                    class="management-panel-link"
+                >
+                    Manage Centers →
+                </a>
+
+            </div>
+
+
+            {% if service_centers %}
+
+            <div class="management-centers">
+
+                {% for center in service_centers %}
+
+                <article class="management-center-card">
+
+                    <div class="management-center-top">
+
+                        <span>
+                            🏢
+                        </span>
+
+                        <strong>
+                            ★ {{ center.rating }}
+                        </strong>
+
+                    </div>
+
+                    <h3>
+                        {{ center.name }}
+                    </h3>
+
+                    <p>
+                        {{ center.city }}
+                    </p>
+
+
+                    <div class="management-center-meta">
+
+                        <span>
+                            Mechanics
+                        </span>
+
+                        <strong>
+                            {{ center.mechanics.count }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="management-center-meta">
+
+                        <span>
+                            Timing
+                        </span>
+
+                        <strong>
+                            {{ center.opening_time|time:"h:i A" }}
+                            –
+                            {{ center.closing_time|time:"h:i A" }}
+                        </strong>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="management-empty">
+                No service centers available.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ==============================
+             ADMIN QUICK ACTIONS
+        =============================== -->
+
+        <div class="management-quick-actions reveal">
+
+            <div>
+
+                <span class="section-label">
+                    ADMINISTRATOR TOOLS
+                </span>
+
+                <h2>
+                    Quick Management Actions
+                </h2>
+
+            </div>
+
+
+            <div class="management-action-grid">
+
+                <a href="/admin/serviceapp/booking/">
+                    <span>01</span>
+                    <strong>Manage Bookings</strong>
+                    <small>Update service progress</small>
+                </a>
+
+                <a href="/admin/serviceapp/service/">
+                    <span>02</span>
+                    <strong>Manage Services</strong>
+                    <small>Prices & service catalogue</small>
+                </a>
+
+                <a href="/admin/serviceapp/offer/">
+                    <span>03</span>
+                    <strong>Manage Offers</strong>
+                    <small>Create promotions</small>
+                </a>
+
+                <a href="/admin/serviceapp/servicecenter/">
+                    <span>04</span>
+                    <strong>Service Centers</strong>
+                    <small>Manage workshop network</small>
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock %}

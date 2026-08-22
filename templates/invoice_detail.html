@@ -1,0 +1,542 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Invoice {{ invoice.invoice_number }} | ShrivAutoCare
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+/* =========================================================
+   INVOICE-SPECIFIC PRINT FIX
+========================================================= */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #ffffff !important;
+        color: #111111 !important;
+    }
+
+    .site-header,
+    .footer,
+    .invoice-toolbar,
+    .messages-container,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .invoice-section {
+        min-height: auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #ffffff !important;
+    }
+
+    .invoice-section .container {
+        width: 100% !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .invoice-document {
+        width: 100% !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+
+        background: #ffffff !important;
+        color: #111111 !important;
+
+        box-shadow: none !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    .invoice-document * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    .invoice-header {
+        padding-bottom: 18px !important;
+    }
+
+    .invoice-meta {
+        padding: 15px 0 !important;
+    }
+
+    .invoice-party-grid {
+        padding: 18px 0 !important;
+    }
+
+    .invoice-party {
+        padding: 12px !important;
+    }
+
+    .invoice-table td {
+        padding: 12px 10px !important;
+    }
+
+    .invoice-total-area {
+        padding-top: 18px !important;
+    }
+
+    .invoice-footer {
+        margin-top: 20px !important;
+        padding-top: 12px !important;
+    }
+
+    .invoice-brand .brand-icon {
+        background: #e63946 !important;
+        color: #ffffff !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .invoice-brand h2 span,
+    .invoice-heading span,
+    .invoice-grand-total strong {
+        color: #e63946 !important;
+    }
+
+    .invoice-header,
+    .invoice-meta,
+    .invoice-party-grid,
+    .invoice-table-wrapper,
+    .invoice-total-area,
+    .invoice-footer {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="invoice-section">
+
+    <div class="container">
+
+        <div class="invoice-toolbar reveal">
+
+            <a
+                href="{% url 'service_history' %}"
+                class="btn btn-secondary"
+            >
+                ← Service History
+            </a>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                onclick="window.print()"
+            >
+                Print Invoice
+            </button>
+
+        </div>
+
+
+        <div class="invoice-document reveal">
+
+
+            <!-- Invoice Header -->
+
+            <div class="invoice-header">
+
+                <div class="invoice-brand">
+
+                    <span class="brand-icon">
+                        S
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Shriv<span>AutoCare</span>
+                        </h2>
+
+                        <p>
+                            Smarter Service. Safer Drives.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="invoice-heading">
+
+                    <span>
+                        SERVICE INVOICE
+                    </span>
+
+                    <h1>
+                        INVOICE
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <!-- Invoice Information -->
+
+            <div class="invoice-meta">
+
+                <div>
+
+                    <span>
+                        INVOICE NUMBER
+                    </span>
+
+                    <strong>
+                        {{ invoice.invoice_number }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        BOOKING ID
+                    </span>
+
+                    <strong>
+                        {{ booking.booking_id }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        DATE
+                    </span>
+
+                    <strong>
+                        {{ booking.booking_date|date:"d M Y" }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        STATUS
+                    </span>
+
+                    <strong class="invoice-paid">
+                        Completed
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Customer / Vehicle / Service Center -->
+
+            <div class="invoice-party-grid">
+
+
+                <div class="invoice-party">
+
+                    <span>
+                        CUSTOMER
+                    </span>
+
+                    <h3>
+
+                        {% if booking.user.get_full_name %}
+                            {{ booking.user.get_full_name }}
+                        {% else %}
+                            {{ booking.user.username }}
+                        {% endif %}
+
+                    </h3>
+
+                    <p>
+                        {{ booking.user.email }}
+                    </p>
+
+                </div>
+
+
+                <div class="invoice-party">
+
+                    <span>
+                        VEHICLE
+                    </span>
+
+                    <h3>
+                        {{ booking.vehicle.brand }}
+                        {{ booking.vehicle.model }}
+                    </h3>
+
+                    <p>
+                        {{ booking.vehicle.registration_number }}
+                    </p>
+
+                    <p>
+                        {{ booking.vehicle.get_fuel_type_display }}
+                        ·
+                        {{ booking.vehicle.current_km }} KM
+                    </p>
+
+                </div>
+
+
+                <div class="invoice-party">
+
+                    <span>
+                        SERVICE CENTER
+                    </span>
+
+                    <h3>
+                        {{ booking.service_center.name }}
+                    </h3>
+
+                    <p>
+                        {{ booking.service_center.address }}
+                    </p>
+
+                    <p>
+                        {{ booking.service_center.city }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Invoice Table -->
+
+            <div class="invoice-table-wrapper">
+
+                <table class="invoice-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DESCRIPTION
+                            </th>
+
+                            <th>
+                                QTY
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+                                    {{ booking.service.name }}
+                                </strong>
+
+                                <span>
+                                    Professional vehicle service
+                                </span>
+
+                            </td>
+
+                            <td>
+                                1
+                            </td>
+
+                            <td>
+                                ₹{{ invoice.service_amount|floatformat:2 }}
+                            </td>
+
+                        </tr>
+
+
+                        {% if invoice.parts_amount > 0 %}
+
+                        <tr>
+
+                            <td>
+                                Replacement Parts
+                            </td>
+
+                            <td>
+                                -
+                            </td>
+
+                            <td>
+                                ₹{{ invoice.parts_amount|floatformat:2 }}
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Totals -->
+
+            <div class="invoice-total-area">
+
+                <div class="invoice-note">
+
+                    <span>
+                        SERVICE NOTE
+                    </span>
+
+                    <p>
+                        Thank you for choosing ShrivAutoCare
+                        for your vehicle maintenance.
+                    </p>
+
+                </div>
+
+
+                <div class="invoice-totals">
+
+                    <div>
+
+                        <span>
+                            Service Amount
+                        </span>
+
+                        <strong>
+                            ₹{{ invoice.service_amount|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Parts Amount
+                        </span>
+
+                        <strong>
+                            ₹{{ invoice.parts_amount|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+
+                    {% if invoice.discount > 0 %}
+
+                    <div>
+
+                        <span>
+                            Discount
+                        </span>
+
+                        <strong>
+                            - ₹{{ invoice.discount|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <div>
+
+                        <span>
+                            Tax
+                        </span>
+
+                        <strong>
+                            ₹{{ invoice.tax|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="invoice-grand-total">
+
+                        <span>
+                            TOTAL
+                        </span>
+
+                        <strong>
+                            ₹{{ invoice.total_amount|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="invoice-footer">
+
+                <p>
+                    This invoice was digitally generated
+                    by ShrivAutoCare.
+                </p>
+
+                <strong>
+                    Smarter Service. Safer Drives.
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

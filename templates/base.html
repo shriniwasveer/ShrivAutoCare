@@ -1,0 +1,422 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Responsive viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="ShrivAutoCare - Smart Car and Bike Service Management Platform"
+    >
+
+    <title>
+        {% block title %}
+        ShrivAutoCare
+        {% endblock %}
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="site-header">
+
+    <nav class="navbar container">
+
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="brand">
+
+            <span class="brand-icon">
+                S
+            </span>
+
+            <span class="brand-text">
+                Shriv<span>AutoCare</span>
+            </span>
+
+        </a>
+
+
+        <!-- Desktop / Mobile Navigation -->
+        <div class="nav-menu" id="navMenu">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'services' %}" class="nav-link">
+                Services
+            </a>
+
+            {% if user.is_authenticated %}
+
+    <a
+        href="{% url 'vehicle_list' %}"
+        class="nav-link"
+    >
+        Vehicles
+    </a>
+
+{% else %}
+
+    <a
+        href="{% url 'login' %}"
+        class="nav-link"
+    >
+        Vehicles
+    </a>
+
+{% endif %}
+
+            <a href="{% url 'home' %}#service-centers" class="nav-link">
+                Service Centers
+            </a>
+
+            <a href="{% url 'offers' %}" class="nav-link">
+                Offers
+            </a>
+
+            <a href="#" class="nav-link">
+                About
+            </a>
+
+            <a href="#" class="nav-link">
+                Contact
+            </a>
+
+
+            <!-- Mobile Authentication -->
+            <div class="nav-auth mobile-auth">
+
+                {% if user.is_authenticated %}
+
+                    <a
+                        href="{% url 'dashboard' %}"
+                        class="btn btn-outline"
+                    >
+                        Dashboard
+                    </a>
+
+                    <a
+                        href="{% url 'logout' %}"
+                        class="btn btn-primary"
+                    >
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{% url 'login' %}"
+                        class="btn btn-outline"
+                    >
+                        Login
+                    </a>
+
+                    <a
+                        href="{% url 'register' %}"
+                        class="btn btn-primary"
+                    >
+                        Register
+                    </a>
+
+                {% endif %}
+{% if user.is_staff %}
+
+<a
+    href="{% url 'management_dashboard' %}"
+    class="nav-link"
+>
+    Management
+</a>
+
+{% endif %}
+            </div>
+
+        </div>
+
+
+        <!-- Desktop Authentication -->
+        <div class="nav-auth desktop-auth">
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="btn btn-outline"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="btn btn-primary"
+                >
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="btn btn-outline"
+                >
+                    Login
+                </a>
+
+                <a
+                    href="{% url 'register' %}"
+                    class="btn btn-primary"
+                >
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Hamburger -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     DJANGO MESSAGES
+===================================================== -->
+
+{% if messages %}
+
+<div class="messages-container">
+
+    {% for message in messages %}
+
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     MAIN PAGE CONTENT
+===================================================== -->
+
+<main>
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+
+        <!-- Brand -->
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}" class="brand">
+
+                <span class="brand-icon">
+                    S
+                </span>
+
+                <span class="brand-text">
+                    Shriv<span>AutoCare</span>
+                </span>
+
+            </a>
+
+            <p>
+                Smart car and bike servicing made simple,
+                transparent and reliable.
+            </p>
+
+            <span class="footer-tagline">
+                Smarter Service. Safer Drives.
+            </span>
+
+        </div>
+
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'services' %}">
+                Services
+            </a>
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'booking_create' %}">
+                Book Service
+            </a>
+
+            <a href="{% url 'offers' %}">
+                Offers
+            </a>
+
+{% else %}
+
+            <a href="{% url 'login' %}">
+                Book Service
+            </a>
+
+{% endif %}
+
+            <a href="{% url 'home' %}#service-centers">
+                Service Centers
+            </a>
+
+        </div>
+
+
+        <!-- Customer -->
+        <div class="footer-column">
+
+            <h3>
+                Customer
+            </h3>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'vehicle_list' %}">
+                    My Vehicles
+                </a>  
+
+                <a
+                   href="{% url 'booking_list' %}"
+                   class="btn btn-secondary"
+                >
+                    My Bookings
+                </a>
+
+                <a href="{% url 'service_history' %}">
+                    Service History
+                </a>
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}">
+                    Create Account
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Contact -->
+        <div class="footer-column">
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                Latur, Maharashtra
+            </p>
+
+            <p>
+                +91 86230 19338
+            </p>
+
+            <p>
+                shriniwasveer1@gmail.com
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div class="container">
+
+            <p>
+                © {% now "Y" %} ShrivAutoCare.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Main JavaScript -->
+<script src="{% static 'js/script.js' %}"></script>
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+</html>

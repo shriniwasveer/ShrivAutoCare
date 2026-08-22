@@ -1,0 +1,1185 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+ShrivAutoCare | Smart Car & Bike Service
+{% endblock %}
+
+{% block content %}
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-background"></div>
+
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+    <div class="container hero-grid">
+
+        <!-- LEFT CONTENT -->
+        <div class="hero-content reveal">
+
+            <div class="hero-badge">
+                <span class="status-dot"></span>
+                SMART VEHICLE CARE / 2026
+            </div>
+
+            <h1>
+                Your Car & Bike
+                Deserve
+                <span>Smarter Care.</span>
+            </h1>
+
+            <p class="hero-description">
+                Book reliable vehicle servicing, manage your
+                cars and bikes, track maintenance and keep
+                every journey road-ready with ShrivAutoCare.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'services' %}"
+                   class="btn btn-primary btn-large">
+
+                    Book a Service
+                    <span>→</span>
+
+                </a>
+
+                <a href="#how-it-works"
+                   class="btn btn-secondary btn-large">
+
+                    How It Works
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-trust">
+
+                <div class="trust-item">
+                    <strong>20+</strong>
+                    <span>Services</span>
+                </div>
+
+                <div class="trust-divider"></div>
+
+                <div class="trust-item">
+                    <strong>4.8/5</strong>
+                    <span>Customer Rating</span>
+                </div>
+
+                <div class="trust-divider"></div>
+
+                <div class="trust-item">
+                    <strong>100%</strong>
+                    <span>Transparent</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT VEHICLE DASHBOARD -->
+        <div class="hero-visual reveal">
+
+            <div class="dashboard-corner corner-one"></div>
+            <div class="dashboard-corner corner-two"></div>
+
+            <div class="vehicle-panel">
+
+                <div class="vehicle-panel-top">
+
+                    <div>
+
+                        <span class="panel-label">
+                            LIVE VEHICLE STATUS
+                        </span>
+
+                        <h3>My Vehicle</h3>
+
+                    </div>
+
+                    <span class="online-badge">
+                        ● Active
+                    </span>
+
+                </div>
+
+
+                <div class="vehicle-placeholder">
+
+                    <div class="vehicle-ring"></div>
+
+                    <span class="vehicle-emoji">
+                        🚘
+                    </span>
+
+                    <span class="vehicle-floor"></span>
+
+                </div>
+
+
+                <div class="vehicle-info">
+
+                    <div>
+
+                        <span>
+                            Vehicle Health
+                        </span>
+
+                        <strong>
+                            87%
+                        </strong>
+
+                    </div>
+
+                    <div class="health-bar">
+
+                        <div class="health-progress"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="vehicle-status-grid">
+
+                    <div class="status-card">
+
+                        <span>ENGINE</span>
+
+                        <strong class="status-good">
+                            ● Good
+                        </strong>
+
+                    </div>
+
+                    <div class="status-card">
+
+                        <span>BRAKES</span>
+
+                        <strong class="status-good">
+                            ● Good
+                        </strong>
+
+                    </div>
+
+                    <div class="status-card">
+
+                        <span>BATTERY</span>
+
+                        <strong class="status-warning">
+                            ● Check
+                        </strong>
+
+                    </div>
+
+                    <div class="status-card">
+
+                        <span>TYRES</span>
+
+                        <strong class="status-good">
+                            ● Good
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-service">
+
+                <span class="floating-icon">
+                    🔧
+                </span>
+
+                <div>
+                    <small>Next Service</small>
+                    <strong>In 1,200 KM</strong>
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-support">
+
+                <span class="floating-icon">
+                    ✓
+                </span>
+
+                <div>
+                    <small>Service Support</small>
+                    <strong>Available</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section class="section services-section" id="services">
+
+    <div class="container">
+
+        <div class="section-heading section-heading-center reveal">
+
+            <span class="section-label">
+                WHAT WE DO
+            </span>
+
+            <h2>
+                Everything Your
+                <span>Vehicle Needs.</span>
+            </h2>
+
+            <p>
+                Professional car and bike care designed
+                to keep your vehicle performing at its best.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+            {% for service in services %}
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+
+                    {% if service.image %}
+
+                        <img
+                            src="{{ service.image.url }}"
+                            alt="{{ service.name }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div class="service-image-placeholder">
+
+                            {% if service.vehicle_type == 'bike' %}
+                                🏍️
+                            {% elif service.vehicle_type == 'car' %}
+                                🚗
+                            {% else %}
+                                🔧
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <span class="service-type">
+
+                        {% if service.vehicle_type == 'both' %}
+                            CAR + BIKE
+                        {% else %}
+                            {{ service.get_vehicle_type_display|upper }}
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+
+                <div class="service-card-body">
+
+                    <span class="service-category">
+                        {{ service.category.name }}
+                    </span>
+
+                    <h3>
+                        {{ service.name }}
+                    </h3>
+
+                    <p>
+                        {{ service.description|truncatewords:18 }}
+                    </p>
+
+
+                    <div class="service-meta">
+
+                        <span>
+                            ◷ {{ service.duration }} min
+                        </span>
+
+                        <span>
+                            Starting at
+                        </span>
+
+                    </div>
+
+
+                    <div class="service-card-footer">
+
+                        <strong>
+                            ₹{{ service.price|floatformat:0 }}
+                        </strong>
+
+                        <a
+                           href="{% url 'service_detail' service.pk %}"
+                           class="service-link"
+                        >
+                           View Service →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                <span>🔧</span>
+
+                <h3>No services available yet</h3>
+
+                <p>
+                    Add services from the Django Admin panel.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     VEHICLE TYPES
+===================================================== -->
+
+<section class="section vehicle-types-section">
+
+    <div class="container">
+
+        <div class="vehicle-types-grid">
+
+            <article class="vehicle-type-card car-type reveal">
+
+                <span class="vehicle-type-number">
+                    01
+                </span>
+
+                <span class="vehicle-type-icon">
+                    🚗
+                </span>
+
+                <div>
+
+                    <span class="section-label">
+                        FOR CARS
+                    </span>
+
+                    <h2>
+                        Complete Car Care
+                    </h2>
+
+                    <p>
+                        From periodic maintenance to brakes,
+                        engine care, AC, tyres and detailing.
+                    </p>
+
+                    <a href="{% url 'services' %}?vehicle_type=car">
+                        Explore Car Services →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="vehicle-type-card bike-type reveal">
+
+                <span class="vehicle-type-number">
+                    02
+                </span>
+
+                <span class="vehicle-type-icon">
+                    🏍️
+                </span>
+
+                <div>
+
+                    <span class="section-label">
+                        FOR BIKES
+                    </span>
+
+                    <h2>
+                        Smart Bike Care
+                    </h2>
+
+                    <p>
+                        Keep your two-wheeler smooth, safe
+                        and ready for every ride.
+                    </p>
+
+                    <a href="{% url 'services' %}?vehicle_type=bike">
+                        Explore Bike Services →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="section process-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                SIMPLE PROCESS
+            </span>
+
+            <h2>
+                Service Booking.
+                <span>Simplified.</span>
+            </h2>
+
+            <p>
+                Book your vehicle service in four simple steps.
+            </p>
+
+        </div>
+
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+
+                <span class="process-number">
+                    01
+                </span>
+
+                <div class="process-icon">
+                    🚘
+                </div>
+
+                <h3>Add Your Vehicle</h3>
+
+                <p>
+                    Add your car or bike details securely
+                    to your ShrivAutoCare account.
+                </p>
+
+            </div>
+
+
+            <div class="process-connector">
+                →
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <span class="process-number">
+                    02
+                </span>
+
+                <div class="process-icon">
+                    🔧
+                </div>
+
+                <h3>Choose a Service</h3>
+
+                <p>
+                    Select the service your vehicle needs
+                    from our available service options.
+                </p>
+
+            </div>
+
+
+            <div class="process-connector">
+                →
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <span class="process-number">
+                    03
+                </span>
+
+                <div class="process-icon">
+                    📅
+                </div>
+
+                <h3>Pick Date & Time</h3>
+
+                <p>
+                    Choose your preferred service center,
+                    appointment date and time slot.
+                </p>
+
+            </div>
+
+
+            <div class="process-connector">
+                →
+            </div>
+
+
+            <div class="process-card reveal">
+
+                <span class="process-number">
+                    04
+                </span>
+
+                <div class="process-icon">
+                    ✓
+                </div>
+
+                <h3>We Handle the Rest</h3>
+
+                <p>
+                    Track service progress and receive
+                    your digital service history.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     VEHICLE HEALTH SCANNER
+===================================================== -->
+
+<section class="section scanner-section" id="health-scanner">
+
+    <div class="container scanner-grid">
+
+        <div class="scanner-copy reveal">
+
+            <span class="section-label">
+                SMART FEATURE
+            </span>
+
+            <h2>
+                Check Your
+                <span>Vehicle Health.</span>
+            </h2>
+
+            <p>
+                Enter basic vehicle information and
+                ShrivAutoCare will generate a simple
+                maintenance health score.
+            </p>
+
+
+            <div class="demo-notice">
+                <strong>Demo Feature</strong>
+
+                <span>
+                    This is an educational maintenance
+                    recommendation tool, not a real
+                    mechanical diagnosis.
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="scanner-panel reveal">
+
+            <form id="healthForm">
+
+                <div class="scanner-form-grid">
+
+                    <div class="form-group">
+
+                        <label for="scannerVehicle">
+                            Vehicle Type
+                        </label>
+
+                        <select id="scannerVehicle" required>
+
+                            <option value="">
+                                Select Vehicle
+                            </option>
+
+                            <option value="car">
+                                Car
+                            </option>
+
+                            <option value="bike">
+                                Bike
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="scannerKm">
+                            Current Mileage (KM)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="scannerKm"
+                            min="0"
+                            placeholder="Example: 25000"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="scannerService">
+                            Months Since Last Service
+                        </label>
+
+                        <input
+                            type="number"
+                            id="scannerService"
+                            min="0"
+                            max="60"
+                            placeholder="Example: 6"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="scannerAge">
+                            Vehicle Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="scannerAge"
+                            min="0"
+                            max="40"
+                            placeholder="Years"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary scanner-button">
+
+                    Analyse Vehicle
+
+                </button>
+
+            </form>
+
+
+            <div
+                class="scanner-result"
+                id="scannerResult"
+            >
+
+                <div
+                    class="health-circle"
+                    id="healthCircle"
+                >
+
+                    <div>
+
+                        <strong id="healthScore">
+                            0%
+                        </strong>
+
+                        <span>
+                            Health
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="scanner-result-content">
+
+                    <span class="section-label">
+                        RECOMMENDATION
+                    </span>
+
+                    <h3 id="healthTitle">
+                        Vehicle Analysis
+                    </h3>
+
+                    <div
+                        id="healthRecommendations"
+                        class="recommendations"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHY CHOOSE US
+===================================================== -->
+
+<section class="section benefits-section">
+
+    <div class="container">
+
+        <div class="section-heading section-heading-center reveal">
+
+            <span class="section-label">
+                WHY SHRIVAUTOCARE
+            </span>
+
+            <h2>
+                Care You Can
+                <span>Count On.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="benefits-grid">
+
+            <div class="benefit-card reveal">
+                <span>01</span>
+                <h3>Transparent Pricing</h3>
+                <p>
+                    Clear service pricing before you book.
+                </p>
+            </div>
+
+
+            <div class="benefit-card reveal">
+                <span>02</span>
+                <h3>Easy Booking</h3>
+                <p>
+                    Book service online in just a few steps.
+                </p>
+            </div>
+
+
+            <div class="benefit-card reveal">
+                <span>03</span>
+                <h3>Service Tracking</h3>
+                <p>
+                    Follow your vehicle's service progress.
+                </p>
+            </div>
+
+
+            <div class="benefit-card reveal">
+                <span>04</span>
+                <h3>Digital History</h3>
+                <p>
+                    Keep previous service details in one place.
+                </p>
+            </div>
+
+
+            <div class="benefit-card reveal">
+                <span>05</span>
+                <h3>Quality Service</h3>
+                <p>
+                    Organized service management and inspection.
+                </p>
+            </div>
+
+
+            <div class="benefit-card reveal">
+                <span>06</span>
+                <h3>Car + Bike</h3>
+                <p>
+                    One smart platform for both vehicles.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SERVICE TRACKING PREVIEW
+===================================================== -->
+
+<section class="section tracking-section">
+
+    <div class="container tracking-grid">
+
+        <div class="tracking-copy reveal">
+
+            <span class="section-label">
+                LIVE SERVICE JOURNEY
+            </span>
+
+            <h2>
+                Know What's Happening
+                <span>At Every Step.</span>
+            </h2>
+
+            <p>
+                ShrivAutoCare keeps service progress
+                organized from booking confirmation
+                until your vehicle is ready.
+            </p>
+
+        </div>
+
+
+        <div class="tracking-panel reveal">
+
+            <div class="tracking-step completed">
+
+                <div class="tracking-marker">✓</div>
+
+                <div>
+                    <strong>Booking Confirmed</strong>
+                    <span>Your appointment is reserved.</span>
+                </div>
+
+            </div>
+
+
+            <div class="tracking-step completed">
+
+                <div class="tracking-marker">✓</div>
+
+                <div>
+                    <strong>Vehicle Received</strong>
+                    <span>Vehicle checked in at center.</span>
+                </div>
+
+            </div>
+
+
+            <div class="tracking-step active">
+
+                <div class="tracking-marker">●</div>
+
+                <div>
+                    <strong>Service In Progress</strong>
+                    <span>Our team is working on your vehicle.</span>
+                </div>
+
+            </div>
+
+
+            <div class="tracking-step">
+
+                <div class="tracking-marker"></div>
+
+                <div>
+                    <strong>Quality Check</strong>
+                    <span>Final inspection before delivery.</span>
+                </div>
+
+            </div>
+
+
+            <div class="tracking-step">
+
+                <div class="tracking-marker"></div>
+
+                <div>
+                    <strong>Ready for Delivery</strong>
+                    <span>Your vehicle is ready.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     OFFERS
+===================================================== -->
+
+{% if offers %}
+
+<section class="section offers-section" id="offers">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">
+                SERVICE DEALS
+            </span>
+
+            <h2>
+                More Care.
+                <span>Better Value.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="offers-grid">
+
+            {% for offer in offers %}
+
+            <article class="offer-card reveal">
+
+                <div class="offer-discount">
+
+                    <strong>
+                        {{ offer.discount }}%
+                    </strong>
+
+                    <span>
+                        OFF
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="offer-label">
+                        LIMITED OFFER
+                    </span>
+
+                    <h3>
+                        {{ offer.title }}
+                    </h3>
+
+                    <p>
+                        {{ offer.description }}
+                    </p>
+
+                </div>
+
+
+                <div class="coupon">
+
+                    <span>
+                        {{ offer.coupon_code }}
+                    </span>
+
+                    <small>
+                        Valid till {{ offer.valid_until|date:"d M Y" }}
+                    </small>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     SERVICE CENTERS
+===================================================== -->
+
+{% if service_centers %}
+
+<section
+    class="section centers-section"
+    id="service-centers"
+>
+
+    <div class="container">
+
+        <div class="section-heading section-heading-center reveal">
+
+            <span class="section-label">
+                OUR NETWORK
+            </span>
+
+            <h2>
+                Find Your
+                <span>Service Center.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="centers-grid">
+
+            {% for center in service_centers %}
+
+            <article class="center-card reveal">
+
+                <div class="center-top">
+
+                    <span class="center-icon">
+                        ⌖
+                    </span>
+
+                    <span class="center-rating">
+                        ★ {{ center.rating }}
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    {{ center.name }}
+                </h3>
+
+                <p>
+                    {{ center.address }}
+                </p>
+
+
+                <div class="center-details">
+
+                    <span>
+                        {{ center.city }}
+                    </span>
+
+                    <span>
+                        {{ center.opening_time|time:"H:i" }}
+                        -
+                        {{ center.closing_time|time:"H:i" }}
+                    </span>
+
+                </div>
+
+
+                <a href="#services"
+                   class="service-link">
+
+                    Choose Center →
+
+                </a>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="section final-cta">
+
+    <div class="container">
+
+        <div class="cta-card reveal">
+
+            <div>
+
+                <span class="section-label">
+                    READY WHEN YOU ARE
+                </span>
+
+                <h2>
+                    Your Next Service Is
+                    Just a Few Clicks Away.
+                </h2>
+
+                <p>
+                    Give your car or bike the care
+                    it deserves with ShrivAutoCare.
+                </p>
+
+            </div>
+
+
+            <a href="#services"
+               class="btn btn-primary btn-large">
+
+                Book Service
+                <span>→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

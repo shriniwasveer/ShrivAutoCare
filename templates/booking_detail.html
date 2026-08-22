@@ -1,0 +1,337 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Track Booking | ShrivAutoCare
+{% endblock %}
+
+{% block content %}
+
+<section class="tracking-detail-section">
+
+    <div class="container">
+
+
+        <div class="breadcrumb reveal">
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <span>›</span>
+
+            <a href="{% url 'booking_list' %}">
+                My Bookings
+            </a>
+
+            <span>›</span>
+
+            <strong>
+                {{ booking.booking_id }}
+            </strong>
+
+        </div>
+
+
+        <div class="tracking-detail-header reveal">
+
+            <div>
+
+                <span class="section-label">
+                    SERVICE TRACKING
+                </span>
+
+                <h1>
+                    Booking
+                    <span>{{ booking.booking_id }}</span>
+                </h1>
+
+                <p>
+                    Follow your vehicle's service
+                    progress from booking to completion.
+                </p>
+
+            </div>
+
+
+            <div class="tracking-current-status">
+
+                <span>
+                    CURRENT STATUS
+                </span>
+
+                <strong>
+                    {{ booking.get_status_display }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        {% if booking.status == 'cancelled' %}
+
+        <div class="booking-cancelled-box reveal">
+
+            <span>!</span>
+
+            <div>
+                <strong>
+                    Booking Cancelled
+                </strong>
+
+                <p>
+                    This service booking is no longer active.
+                </p>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="tracking-detail-grid">
+
+
+            <!-- Timeline -->
+
+            <div class="tracking-timeline-card reveal">
+
+                <div class="tracking-card-header">
+
+                    <span class="section-label">
+                        LIVE STATUS
+                    </span>
+
+                    <h2>
+                        Service Progress
+                    </h2>
+
+                </div>
+
+
+                <div class="tracking-timeline">
+
+                    {% for step in status_steps %}
+
+                    <div class="tracking-timeline-step {{ step.state }}">
+
+                        <div class="tracking-timeline-marker">
+
+                            {% if step.state == 'completed' %}
+                                ✓
+                            {% elif step.state == 'active' %}
+                                ●
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="tracking-timeline-content">
+
+                            <span>
+                                STEP {{ forloop.counter|stringformat:"02d" }}
+                            </span>
+
+                            <strong>
+                                {{ step.label }}
+                            </strong>
+
+
+                            {% if step.state == 'completed' %}
+
+                                <small>
+                                    Completed
+                                </small>
+
+                            {% elif step.state == 'active' %}
+
+                                <small class="tracking-live">
+                                    Current Stage
+                                </small>
+
+                            {% else %}
+
+                                <small>
+                                    Upcoming
+                                </small>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Booking Info -->
+
+            <div class="tracking-info-card reveal">
+
+                <div class="tracking-card-header">
+
+                    <span class="section-label">
+                        BOOKING DETAILS
+                    </span>
+
+                    <h2>
+                        Service Summary
+                    </h2>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Vehicle
+                    </span>
+
+                    <strong>
+                        {{ booking.vehicle.brand }}
+                        {{ booking.vehicle.model }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Registration
+                    </span>
+
+                    <strong>
+                        {{ booking.vehicle.registration_number }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Service
+                    </span>
+
+                    <strong>
+                        {{ booking.service.name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Service Center
+                    </span>
+
+                    <strong>
+                        {{ booking.service_center.name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Date
+                    </span>
+
+                    <strong>
+                        {{ booking.booking_date|date:"d M Y" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Time
+                    </span>
+
+                    <strong>
+                        {{ booking.booking_time|time:"h:i A" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Estimated Amount
+                    </span>
+
+                    <strong class="tracking-price">
+                        ₹{{ booking.estimated_amount|floatformat:0 }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        Mechanic
+                    </span>
+
+                    <strong>
+
+                        {% if booking.mechanic %}
+
+                            {{ booking.mechanic.name }}
+
+                        {% else %}
+
+                            Not Assigned Yet
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+
+                {% if booking.notes %}
+
+                <div class="tracking-notes">
+
+                    <span>
+                        CUSTOMER NOTES
+                    </span>
+
+                    <p>
+                        {{ booking.notes }}
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+
+                <a
+                    href="{% url 'booking_list' %}"
+                    class="btn btn-secondary tracking-back-btn"
+                >
+                    ← Back to My Bookings
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
